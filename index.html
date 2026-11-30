@@ -202,12 +202,10 @@
       <form method="dialog"><button class="dialog-close" type="submit" aria-label="Fermer">×</button></form>
       <div class="dialog-media">
         <img id="detail-image" class="dialog-image" width="512" height="512" alt="" hidden>
-        <div id="gallery-controls" class="gallery-controls" hidden>
-          <button type="button" id="gallery-previous" aria-label="Photo précédente">Précédente</button>
-          <p id="gallery-status" role="status" aria-live="polite"></p>
-          <button type="button" id="gallery-next" aria-label="Photo suivante">Suivante</button>
-        </div>
-        <div id="gallery-thumbnails" class="gallery-thumbnails" aria-label="Choisir une photo" hidden></div>
+        <figure id="model-sketch" class="model-sketch" hidden>
+          <img id="model-sketch-image" alt="Croquis d’ambiance du modèle sélectionné" loading="lazy">
+          <figcaption>Croquis d’ambiance · interprétation visuelle, sans échelle</figcaption>
+        </figure>
       </div>
       <div class="dialog-copy">
         <p class="eyebrow" id="detail-category"></p>

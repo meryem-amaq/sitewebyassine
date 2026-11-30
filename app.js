@@ -139,9 +139,6 @@ const detailImage = document.querySelector('#detail-image');
 const detailProject = document.querySelector('#detail-project');
 const room = document.querySelector('#room');
 const projectDescription = document.querySelector('#project-description');
-const galleryControls = document.querySelector('#gallery-controls');
-const galleryThumbnails = document.querySelector('#gallery-thumbnails');
-const galleryStatus = document.querySelector('#gallery-status');
 let activeGallery = [];
 let activePhoto = 0;
 function showGalleryPhoto(index) {
@@ -149,7 +146,11 @@ function showGalleryPhoto(index) {
   const photo = activeGallery[activePhoto];
   detailImage.src = photo.src;
   detailImage.alt = photo.alt;
-  galleryStatus.textContent = `${activePhoto + 1} / ${activeGallery.length}`;
+  const sketch = document.querySelector('#model-sketch');
+  const sketchImage = document.querySelector('#model-sketch-image');
+  sketch.hidden = !photo.sketch;
+  if (photo.sketch) sketchImage.src = photo.sketch;
+  else sketchImage.removeAttribute('src');
   detailTitle.textContent = photo.title;
   detailCategory.textContent = `Modèle ${photo.reference}`;
   const description = document.createElement('p');
@@ -166,33 +167,37 @@ function showGalleryPhoto(index) {
   const note = document.createElement('p');
   note.className = 'model-note';
   note.textContent = 'Description visuelle d’après la photo. Dimensions et matériaux à confirmer.';
-  detailBody.replaceChildren(description, specifications, note);
+  const palette = document.createElement('section');
+  palette.className = 'model-palette';
+  const paletteTitle = document.createElement('h3');
+  paletteTitle.textContent = 'Palette du projet';
+  const swatches = document.createElement('ul');
+  for (const swatch of photo.swatches) {
+    const item = document.createElement('li');
+    const circle = document.createElement('span');
+    circle.className = 'color-swatch';
+    circle.style.backgroundColor = swatch.color;
+    circle.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.textContent = swatch.name;
+    item.append(circle, label);
+    swatches.append(item);
+  }
+  const paletteNote = document.createElement('p');
+  paletteNote.className = 'palette-note';
+  paletteNote.textContent = 'Teintes indicatives inspirées de la photo.';
+  palette.append(paletteTitle, swatches, paletteNote);
+  detailBody.replaceChildren(description, palette, specifications, note);
   detailProject.textContent = 'Demander un devis pour ce modèle';
   detailProject.dataset.model = `${photo.reference} — ${photo.title}`;
-  for (const [i, button] of [...galleryThumbnails.children].entries()) {
-    button.setAttribute('aria-pressed', String(i === activePhoto));
-  }
+
 }
 function openGallery(key) {
   activeGallery = collectionGalleries[key] ?? [];
-  galleryControls.hidden = galleryThumbnails.hidden = !activeGallery.length;
   detailDialog.classList.toggle('has-gallery', !!activeGallery.length);
-  galleryThumbnails.replaceChildren(...activeGallery.map((photo, index) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.setAttribute('aria-label', `Voir la photo ${index + 1} : ${photo.alt}`);
-    const image = document.createElement('img');
-    image.src = photo.src;
-    image.alt = '';
-    image.loading = 'lazy';
-    button.append(image);
-    button.addEventListener('click', () => showGalleryPhoto(index));
-    return button;
-  }));
+  document.querySelector('#model-sketch').hidden = true;
   if (activeGallery.length) showGalleryPhoto(0);
 }
-document.querySelector('#gallery-previous').addEventListener('click', () => showGalleryPhoto(activePhoto - 1));
-document.querySelector('#gallery-next').addEventListener('click', () => showGalleryPhoto(activePhoto + 1));
 for (const trigger of document.querySelectorAll('[data-detail]')) {
   trigger.addEventListener('click', () => {
     const detail = details[trigger.dataset.detail];

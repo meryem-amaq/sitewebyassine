@@ -244,14 +244,6 @@ dialog::backdrop { background: #201711c9; }
 #detail-dialog.has-gallery { width: min(1000px, calc(100% - 30px)); }
 .dialog-media { min-width: 0; background: var(--sand); }
 .has-gallery .dialog-image { height: min(58vh, 650px); object-fit: contain; }
-.gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; }
-.gallery-controls button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); background: var(--paper); font-size: .875rem; }
-.gallery-controls button:hover { background: #e0d2c0; }
-#gallery-status { font-size: .875rem; white-space: nowrap; }
-.gallery-thumbnails { display: flex; gap: 8px; overflow-x: auto; padding: 0 10px 12px; }
-.gallery-thumbnails button { flex: 0 0 52px; padding: 2px; border: 2px solid transparent; background: transparent; }
-.gallery-thumbnails button[aria-pressed='true'] { border-color: var(--accent); }
-.gallery-thumbnails img { width: 44px; height: 58px; object-fit: cover; }
 @media (max-width: 560px) {
   .has-gallery .dialog-image { height: 48svh; max-height: none; }
 }
@@ -262,3 +254,15 @@ dialog::backdrop { background: #201711c9; }
 .model-specifications dd { margin: 0; color: var(--muted); }
 #detail-body .model-note { padding-top: 12px; border-top: 1px solid var(--line); font-size: .875rem; }
 @media (max-width: 390px) { .model-specifications { grid-template-columns: 1fr; gap: 3px; } .model-specifications dd { margin-bottom: 10px; } }
+
+/* A single-model project board */
+#detail-dialog.has-gallery { width: min(1120px, calc(100% - 30px)); }
+.model-sketch { padding: 16px; border-top: 1px solid var(--line); }
+.model-sketch img { width: 100%; height: auto; }
+.model-sketch figcaption { font-size: .875rem; color: var(--muted); line-height: 1.5; margin-top: 9px; }
+.model-palette { margin: 22px 0; padding-block: 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.model-palette h3 { font-size: 1rem; margin: 0 0 15px; font-weight: 650; }
+.model-palette ul { display: flex; flex-wrap: wrap; gap: 14px 20px; list-style: none; padding: 0; margin: 0; }
+.model-palette li { display: grid; justify-items: center; gap: 8px; max-width: 82px; font-size: .875rem; line-height: 1.3; text-align: center; }
+.color-swatch { width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 0 0 0 1px #30231a25; }
+#detail-body .palette-note { font-size: .875rem; margin: 14px 0 0; }
