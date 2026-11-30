@@ -255,3 +255,10 @@ dialog::backdrop { background: #201711c9; }
 @media (max-width: 560px) {
   .has-gallery .dialog-image { height: 48svh; max-height: none; }
 }
+
+.has-gallery .dialog-copy h2 { font-size: clamp(1.7rem, 2.5vw, 2.5rem); letter-spacing: -.04em; line-height: 1.12; }
+.model-specifications { display: grid; grid-template-columns: minmax(100px, .75fr) 1.25fr; gap: 9px 16px; margin: 20px 0; font-size: .9375rem; line-height: 1.5; }
+.model-specifications dt { font-weight: 650; }
+.model-specifications dd { margin: 0; color: var(--muted); }
+#detail-body .model-note { padding-top: 12px; border-top: 1px solid var(--line); font-size: .875rem; }
+@media (max-width: 390px) { .model-specifications { grid-template-columns: 1fr; gap: 3px; } .model-specifications dd { margin-bottom: 10px; } }

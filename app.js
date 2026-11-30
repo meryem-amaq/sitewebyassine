@@ -103,7 +103,7 @@ for (const [category, photos] of Object.entries(collectionGalleries)) {
     caption.className = 'collection-caption';
     const title = document.createElement('span');
     title.className = 'collection-desc';
-    title.textContent = photo.alt;
+    title.textContent = `${photo.reference} · ${photo.title}`;
     const plus = document.createElement('span');
     plus.className = 'circle-plus';
     plus.setAttribute('aria-hidden', 'true');
@@ -150,6 +150,25 @@ function showGalleryPhoto(index) {
   detailImage.src = photo.src;
   detailImage.alt = photo.alt;
   galleryStatus.textContent = `${activePhoto + 1} / ${activeGallery.length}`;
+  detailTitle.textContent = photo.title;
+  detailCategory.textContent = `Modèle ${photo.reference}`;
+  const description = document.createElement('p');
+  description.textContent = photo.description;
+  const specifications = document.createElement('dl');
+  specifications.className = 'model-specifications';
+  for (const [label, value] of [['Palette visuelle', photo.palette], ['Éléments visibles', photo.elements], ['Dimensions et matériaux', 'À confirmer']]) {
+    const term = document.createElement('dt');
+    const definition = document.createElement('dd');
+    term.textContent = label;
+    definition.textContent = value;
+    specifications.append(term, definition);
+  }
+  const note = document.createElement('p');
+  note.className = 'model-note';
+  note.textContent = 'Description visuelle d’après la photo. Dimensions et matériaux à confirmer.';
+  detailBody.replaceChildren(description, specifications, note);
+  detailProject.textContent = 'Demander un devis pour ce modèle';
+  detailProject.dataset.model = `${photo.reference} — ${photo.title}`;
   for (const [i, button] of [...galleryThumbnails.children].entries()) {
     button.setAttribute('aria-pressed', String(i === activePhoto));
   }
@@ -187,6 +206,8 @@ for (const trigger of document.querySelectorAll('[data-detail]')) {
       paragraph.textContent = text;
       return paragraph;
     }));
+    detailProject.textContent = 'Préparer un projet';
+    detailProject.dataset.model = '';
     detailProject.hidden = !detail.room;
     detailProject.dataset.room = detail.room ?? '';
     openGallery(trigger.dataset.detail);
@@ -194,8 +215,15 @@ for (const trigger of document.querySelectorAll('[data-detail]')) {
     detailDialog.showModal();
   });
 }
+let previousModelPrefix = '';
 detailProject.addEventListener('click', () => {
   room.value = detailProject.dataset.room;
+  if (detailProject.dataset.model) {
+    const prefix = `Modèle : ${detailProject.dataset.model}\n\n`;
+    const existing = projectDescription.value.startsWith(previousModelPrefix) ? projectDescription.value.slice(previousModelPrefix.length) : projectDescription.value;
+    projectDescription.value = prefix + existing;
+    previousModelPrefix = prefix;
+  }
   detailDialog.close();
   document.querySelector('#projet').scrollIntoView({ block: 'start' });
   projectDescription.focus({ preventScroll: true });
