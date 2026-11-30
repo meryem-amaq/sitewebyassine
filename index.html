@@ -9,6 +9,8 @@
   <link rel="icon" href="images/logo.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <script src="gallery-data.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="board.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -30,7 +32,13 @@
         <a href="#contact">Contact</a>
         <a class="button button-outline mobile-contact" href="#projet">Parlons de votre projet</a>
       </nav>
-      <a class="button button-outline header-contact" href="#projet">Parlons de votre projet</a>
+      <div class="header-tools">
+        <label class="sr-only" for="language-select">Langue</label>
+        <select id="language-select" aria-label="Langue">
+          <option value="fr" lang="fr">FR</option><option value="en" lang="en">EN</option><option value="ar" lang="ar">عربي</option><option value="es" lang="es">ES</option>
+        </select>
+        <a class="button button-outline header-contact" href="#projet">Parlons de votre projet</a>
+      </div>
     </div>
   </header>
 
@@ -137,7 +145,7 @@
           <label for="room">Espace à aménager</label>
           <select id="room" name="room" required>
             <option value="">Choisir un espace</option>
-            <option>Salon</option><option>Chambre</option><option>Salle à manger</option><option>Rangement sur mesure</option><option>Miroirs et décoration</option><option>Plusieurs pièces / autre</option>
+            <option value="Salon">Salon</option><option value="Chambre">Chambre</option><option value="Salle à manger">Salle à manger</option><option value="Rangement sur mesure">Rangement sur mesure</option><option value="Miroirs et décoration">Miroirs et décoration</option><option value="Plusieurs pièces / autre">Plusieurs pièces / autre</option>
           </select>
           <label for="project-description">Votre idée</label>
           <textarea id="project-description" name="description" rows="3" required maxlength="2000" placeholder="Dimensions, meubles à garder, style recherché…"></textarea>

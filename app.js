@@ -58,7 +58,7 @@ const header = document.querySelector('.site-header');
 function setMenu(open) {
   navigation.classList.toggle('is-open', open);
   menuToggle.setAttribute('aria-expanded', String(open));
-  menuLabel.textContent = open ? 'Fermer' : 'Menu';
+  menuLabel.textContent = open ? t('Fermer') : t('Menu');
 }
 menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') === 'false'));
 navigation.addEventListener('click', (event) => {
@@ -127,7 +127,7 @@ for (const filter of filters) {
       card.hidden = card.dataset.category !== filter.dataset.filter;
       visibleCount += Number(!card.hidden);
     }
-    filterStatus.textContent = visibleCount === 1 ? '1 collection affichée' : `${visibleCount} collections affichées`;
+    filterStatus.textContent = visibleCount === 1 ? t('1 collection affichée') : `${visibleCount} ${t('collections affichées')}`;
   });
 }
 
@@ -143,7 +143,7 @@ let activeGallery = [];
 let activePhoto = 0;
 function showGalleryPhoto(index) {
   activePhoto = (index + activeGallery.length) % activeGallery.length;
-  const photo = activeGallery[activePhoto];
+  const photo = localizedPhoto(activeGallery[activePhoto]);
   detailImage.src = photo.src;
   detailImage.alt = photo.alt;
   const sketch = document.querySelector('#model-sketch');
@@ -152,43 +152,63 @@ function showGalleryPhoto(index) {
   if (photo.sketch) sketchImage.src = photo.sketch;
   else sketchImage.removeAttribute('src');
   detailTitle.textContent = photo.title;
-  detailCategory.textContent = `Modèle ${photo.reference}`;
-  const description = document.createElement('p');
-  description.textContent = photo.description;
-  const specifications = document.createElement('dl');
-  specifications.className = 'model-specifications';
-  for (const [label, value] of [['Palette visuelle', photo.palette], ['Éléments visibles', photo.elements], ['Dimensions et matériaux', 'À confirmer']]) {
-    const term = document.createElement('dt');
-    const definition = document.createElement('dd');
-    term.textContent = label;
-    definition.textContent = value;
-    specifications.append(term, definition);
+  detailCategory.textContent = `${t('Modèle')} ${photo.reference}`;
+  function zone(title, className) {
+    const section = document.createElement('section');
+    section.className = `board-zone ${className}`;
+    const heading = document.createElement('h3');
+    heading.textContent = t(title);
+    section.append(heading);
+    return section;
   }
-  const note = document.createElement('p');
-  note.className = 'model-note';
-  note.textContent = 'Description visuelle d’après la photo. Dimensions et matériaux à confirmer.';
-  const palette = document.createElement('section');
-  palette.className = 'model-palette';
-  const paletteTitle = document.createElement('h3');
-  paletteTitle.textContent = 'Palette du projet';
+  const board = document.createElement('div');
+  board.className = 'project-board';
+  const plan = zone('Croquis de principe','board-plan');
+  plan.append(createConceptPlan(photo));
+  const planNote = document.createElement('p');
+  planNote.className = 'board-fineprint';
+  planNote.textContent = t('Implantation indicative · sans échelle');
+  plan.append(planNote);
+  const palette = zone('Palette du projet','board-palette');
   const swatches = document.createElement('ul');
   for (const swatch of photo.swatches) {
     const item = document.createElement('li');
     const circle = document.createElement('span');
     circle.className = 'color-swatch';
     circle.style.backgroundColor = swatch.color;
-    circle.setAttribute('aria-hidden', 'true');
+    circle.setAttribute('aria-hidden','true');
     const label = document.createElement('span');
     label.textContent = swatch.name;
-    item.append(circle, label);
-    swatches.append(item);
+    item.append(circle,label); swatches.append(item);
   }
   const paletteNote = document.createElement('p');
-  paletteNote.className = 'palette-note';
-  paletteNote.textContent = 'Teintes indicatives inspirées de la photo.';
-  palette.append(paletteTitle, swatches, paletteNote);
-  detailBody.replaceChildren(description, palette, specifications, note);
-  detailProject.textContent = 'Demander un devis pour ce modèle';
+  paletteNote.className = 'board-fineprint';
+  paletteNote.textContent = t('Teintes indicatives inspirées de la photo.');
+  palette.append(swatches,paletteNote);
+  const furniture = zone('Mobilier & décor','board-furniture');
+  const list = document.createElement('ul');
+  const separator = currentLanguage === 'ar' ? /،| و/ : currentLanguage === 'en' ? /, | and / : currentLanguage === 'es' ? /, | y / : /, | et /;
+  for (const text of photo.elements.split(separator).filter(Boolean)) {
+    const item = document.createElement('li');item.textContent=text.trim();list.append(item);
+  }
+  furniture.append(list);
+  const mood = zone('Ambiance & finitions','board-mood');
+  const desc = document.createElement('p');desc.textContent=photo.description;
+  mood.append(desc);
+  const notes = zone('Notes du projet','board-notes');
+  const note = document.createElement('p');note.textContent=t('Dimensions et matériaux à confirmer.');
+  notes.append(note);
+  board.append(plan,palette,furniture,mood,notes);
+  // Keep the matching perspective sketch only for the room it depicts.
+  if (photo.sketch) {
+    const sketchZone = zone('Croquis d’ambiance','board-sketch');
+    const image = document.createElement('img');image.src=photo.sketch;image.alt=t('Croquis d’ambiance');image.loading='lazy';
+    const caption = document.createElement('p');caption.className='board-fineprint';caption.textContent=t('Interprétation visuelle · sans échelle');
+    sketchZone.append(image,caption);board.append(sketchZone);
+  }
+  sketch.hidden = true;
+  detailBody.replaceChildren(board);
+  detailProject.textContent = t('Demander un devis pour ce modèle');
   detailProject.dataset.model = `${photo.reference} — ${photo.title}`;
 
 }
@@ -201,17 +221,17 @@ function openGallery(key) {
 for (const trigger of document.querySelectorAll('[data-detail]')) {
   trigger.addEventListener('click', () => {
     const detail = details[trigger.dataset.detail];
-    detailTitle.textContent = detail.title;
-    detailCategory.textContent = detail.category;
+    detailTitle.textContent = t(detail.title);
+    detailCategory.textContent = t(detail.category);
     detailImage.src = `images/${detail.image}.webp`;
     detailImage.alt = detail.alt;
     detailImage.hidden = false;
     detailBody.replaceChildren(...detail.paragraphs.map((text) => {
       const paragraph = document.createElement('p');
-      paragraph.textContent = text;
+      paragraph.textContent = t(text);
       return paragraph;
     }));
-    detailProject.textContent = 'Préparer un projet';
+    detailProject.textContent = t('Préparer un projet');
     detailProject.dataset.model = '';
     detailProject.hidden = !detail.room;
     detailProject.dataset.room = detail.room ?? '';
@@ -224,7 +244,7 @@ let previousModelPrefix = '';
 detailProject.addEventListener('click', () => {
   room.value = detailProject.dataset.room;
   if (detailProject.dataset.model) {
-    const prefix = `Modèle : ${detailProject.dataset.model}\n\n`;
+    const prefix = `${t('Modèle')} : ${detailProject.dataset.model}\n\n`;
     const existing = projectDescription.value.startsWith(previousModelPrefix) ? projectDescription.value.slice(previousModelPrefix.length) : projectDescription.value;
     projectDescription.value = prefix + existing;
     previousModelPrefix = prefix;
@@ -247,12 +267,12 @@ projectForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const description = projectDescription.value.trim();
   if (!description) {
-    projectDescription.setCustomValidity('Décrivez brièvement votre projet.');
+    projectDescription.setCustomValidity(t('Décrivez brièvement votre projet.'));
     projectDescription.reportValidity();
     return;
   }
-  const subject = 'Demande d’aménagement — Confortinterior';
-  const body = `Espace : ${room.value}\n\n${description}`;
+  const subject = t('Demande d’aménagement — Confortinterior');
+  const body = `${t('Espace')} : ${room.options[room.selectedIndex].text}\n\n${description}`;
   projectSummary.value = `${subject}\n\n${body}`;
   shareWhatsApp.href = `${whatsappUrl}?text=${encodeURIComponent(projectSummary.value)}`;
   shareEmail.href = `${emailUrl}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -262,11 +282,11 @@ projectForm.addEventListener('submit', (event) => {
 document.querySelector('#copy-summary').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(projectSummary.value);
-    summaryStatus.textContent = 'Récapitulatif copié.';
+    summaryStatus.textContent = t('Récapitulatif copié.');
   } catch {
     projectSummary.focus();
     projectSummary.select();
-    summaryStatus.textContent = 'Texte sélectionné. Utilisez la commande Copier de votre appareil.';
+    summaryStatus.textContent = t('Texte sélectionné. Utilisez la commande Copier de votre appareil.');
   }
 });
 document.querySelector('#download-summary').addEventListener('click', () => {
@@ -279,10 +299,26 @@ document.querySelector('#download-summary').addEventListener('click', () => {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
-  summaryStatus.textContent = 'Téléchargement lancé.';
+  summaryStatus.textContent = t('Téléchargement lancé.');
 });
 for (const dialog of [detailDialog, summaryDialog]) {
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   });
 }
+
+function refreshModelCards() {
+  for (const button of document.querySelectorAll('.uploaded-photo [data-detail]')) {
+    const photo = localizedPhoto(collectionGalleries[button.dataset.detail][Number(button.dataset.photo)]);
+    button.querySelector('.collection-desc').textContent = `${photo.reference} · ${photo.title}`;
+    button.setAttribute('aria-label',`${t('Agrandir')} : ${photo.title}`);
+    button.querySelector('img').alt = photo.title;
+  }
+}
+document.querySelector('#language-select').addEventListener('change',event=>{
+  currentLanguage = event.target.value;
+  try { localStorage.setItem('confortinterior-language',currentLanguage); } catch {}
+  translateStaticPage(); refreshModelCards(); setMenu(false);
+  if (detailDialog.open && activeGallery.length) showGalleryPhoto(activePhoto);
+});
+refreshModelCards();

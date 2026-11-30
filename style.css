@@ -266,3 +266,47 @@ dialog::backdrop { background: #201711c9; }
 .model-palette li { display: grid; justify-items: center; gap: 8px; max-width: 82px; font-size: .875rem; line-height: 1.3; text-align: center; }
 .color-swatch { width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 0 0 0 1px #30231a25; }
 #detail-body .palette-note { font-size: .875rem; margin: 14px 0 0; }
+
+/* Project presentation sheet, with photo above the design study. */
+.header-tools { display: flex; align-items: center; gap: 12px; }
+#language-select { width: 74px; min-height: 44px; border: 1px solid #f1e3cf70; color: var(--warm-ivory); background-color: #30231a; font-size: .875rem; padding: 8px 26px 8px 9px; }
+#language-select option { color: var(--ink); background: var(--paper); }
+.header-inner { grid-template-columns: minmax(210px,1fr) auto auto; gap: 20px; }
+.header-inner nav { gap: clamp(14px,1.6vw,25px); }
+#detail-dialog.has-gallery { width: min(960px,calc(100% - 28px)); }
+.has-gallery .dialog-layout { display: block; }
+.has-gallery .dialog-media { background: #DED1BE; }
+.has-gallery .dialog-image { width: 100%; height: min(68svh,640px); max-height: none; object-fit: contain; }
+.has-gallery .dialog-copy { padding: 24px 26px 28px; }
+.has-gallery .dialog-copy h2 { margin: 8px 0 24px; font-size: clamp(1.7rem,3vw,2.6rem); }
+.project-board { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; margin-inline: -26px; background: #ECE3D6; border-top: 1px solid #CDBEA9; }
+.board-zone { min-width: 0; padding: 20px; border-bottom: 1px solid #CDBEA9; }
+.board-zone:not(:nth-child(3n)) { border-inline-end: 1px solid #CDBEA9; }
+.board-zone h3 { text-transform: uppercase; letter-spacing: .08em; font-size: .875rem; text-align: center; font-weight: 650; margin: 0 0 16px; }
+.concept-plan { width: 100%; height: auto; display: block; direction: ltr; }
+#detail-body .board-fineprint { font-size: .875rem; line-height: 1.45; text-align: center; margin-top: 12px; }
+.board-palette ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px 8px; margin: 0; padding: 0; list-style: none; }
+.board-palette li { display: grid; justify-items: center; gap: 7px; font-size: .875rem; line-height: 1.3; text-align: center; }
+.board-palette .color-swatch { width: 46px; height: 46px; }
+.board-furniture ul { padding-inline-start: 19px; margin: 0; font-size: .9375rem; line-height: 1.65; }
+.board-furniture li { margin-bottom: 5px; }
+.board-mood { grid-column: span 2; }
+.board-zone p { font-size: .9375rem; line-height: 1.65; }
+.board-sketch { grid-column: 1 / -1; border-inline-end: 0 !important; }
+.board-sketch img { width: 100%; max-height: 430px; object-fit: contain; }
+.has-gallery #detail-project { margin-top: 22px; }
+html[dir='rtl'] .brand-type { letter-spacing: 0; }
+html[dir='rtl'] .eyebrow,html[dir='rtl'] .board-zone h3 { letter-spacing: 0; }
+html[dir='rtl'] .dialog-close { right: auto; left: 12px; }
+html[dir='rtl'] .header-contact { justify-self: start; }
+@media(max-width:1100px){ .header-inner { grid-template-columns: minmax(0,1fr) auto auto; } .header-inner .header-contact { display:none; } }
+@media(max-width:900px){ .header-inner { gap:8px; } .header-tools { grid-column:3; grid-row:1; } .menu-toggle { grid-column:2; grid-row:1; } #language-select { width:67px; } }
+@media(max-width:560px){
+  .site-header .brand-type { font-size:1.15rem; } .site-header .brand-type span { font-size:.55rem; }
+  .site-header .brand img { width:34px; height:40px; } .menu-toggle { min-width:70px; padding:7px; }
+  .has-gallery .dialog-copy { padding:20px 16px; } .project-board { grid-template-columns:1fr 1fr; margin-inline:-16px; }
+  .board-zone { padding:16px 12px; border-inline-end:0!important; } .board-plan { grid-column:1 / -1; } .concept-plan { max-width:330px; margin-inline:auto; }
+  .board-palette { border-inline-end:1px solid #CDBEA9!important; } .board-palette ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .board-mood,.board-notes { grid-column:1 / -1; } .has-gallery .dialog-image { height:auto; max-height:65svh; }
+  .header-inner { min-height:74px; } html[dir='rtl'] .brand { white-space:normal; }
+}

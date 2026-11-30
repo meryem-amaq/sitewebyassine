@@ -30,7 +30,22 @@ const collectionGalleries = {
           "color": "#D5B87C"
         }
       ],
-      "sketch": "images/chambre-01-croquis.webp"
+      "sketch": "images/chambre-01-croquis.webp",
+      "category": "chambre",
+      "translations": {
+        "en": {
+          "title": "Bedroom with illuminated vanity",
+          "elements": "Tufted bed, vanity, arched mirror and bedside lamps"
+        },
+        "es": {
+          "title": "Dormitorio con tocador iluminado",
+          "elements": "Cama capitonada, tocador, espejo arqueado y lámparas de noche"
+        },
+        "ar": {
+          "title": "غرفة نوم بتسريحة مضاءة",
+          "elements": "سرير مبطّن وتسريحة ومرآة مقوّسة ومصابيح جانبية"
+        }
+      }
     },
     {
       "src": "images/chambre-photo-02.webp",
@@ -49,7 +64,22 @@ const collectionGalleries = {
           "name": "Ivoire",
           "color": "#EDE4D3"
         }
-      ]
+      ],
+      "category": "chambre",
+      "translations": {
+        "en": {
+          "title": "Rounded cream bed",
+          "elements": "Rounded headboard, upholstered frame and light bedside tables"
+        },
+        "es": {
+          "title": "Cama redondeada color crema",
+          "elements": "Cabecero redondeado, estructura tapizada y mesitas claras"
+        },
+        "ar": {
+          "title": "سرير كريمي بحواف مستديرة",
+          "elements": "لوح سرير مستدير وإطار مبطّن وطاولات جانبية فاتحة"
+        }
+      }
     },
     {
       "src": "images/chambre-photo-03.webp",
@@ -68,7 +98,22 @@ const collectionGalleries = {
           "name": "Taupe",
           "color": "#998675"
         }
-      ]
+      ],
+      "category": "chambre",
+      "translations": {
+        "en": {
+          "title": "Tufted bed and flowing light",
+          "elements": "Tufted bed, niches and flowing wall lighting"
+        },
+        "es": {
+          "title": "Cama capitonada y luz ondulada",
+          "elements": "Cama capitonada, nichos e iluminación mural ondulada"
+        },
+        "ar": {
+          "title": "سرير مبطّن وخط ضوء متموّج",
+          "elements": "سرير مبطّن وتجاويف وإضاءة جدارية متموّجة"
+        }
+      }
     },
     {
       "src": "images/chambre-photo-04.webp",
@@ -87,7 +132,22 @@ const collectionGalleries = {
           "name": "Beige",
           "color": "#CCB99B"
         }
-      ]
+      ],
+      "category": "chambre",
+      "translations": {
+        "en": {
+          "title": "Beds with layered outlines",
+          "elements": "Blue-gray and beige variants, rounded headboards and low frames"
+        },
+        "es": {
+          "title": "Camas de contornos superpuestos",
+          "elements": "Variantes azul grisáceo y beige, cabeceros redondeados y estructuras bajas"
+        },
+        "ar": {
+          "title": "أسرّة بخطوط متداخلة",
+          "elements": "نسختان بالأزرق الرمادي والبيج مع ألواح مستديرة وإطارات منخفضة"
+        }
+      }
     },
     {
       "src": "images/chambre-photo-05.webp",
@@ -110,7 +170,22 @@ const collectionGalleries = {
           "name": "Brun",
           "color": "#80644B"
         }
-      ]
+      ],
+      "category": "chambre",
+      "translations": {
+        "en": {
+          "title": "Beige bed with wide tufting",
+          "elements": "Tufted frame, horizontal headboard and decorative chandelier"
+        },
+        "es": {
+          "title": "Cama beige de capitonado ancho",
+          "elements": "Estructura capitonada, cabecero horizontal y lámpara decorativa"
+        },
+        "ar": {
+          "title": "سرير بيج بتبطين عريض",
+          "elements": "إطار مبطّن ولوح سرير أفقي وثريا زخرفية"
+        }
+      }
     },
     {
       "src": "images/chambre-photo-06.webp",
@@ -133,7 +208,22 @@ const collectionGalleries = {
           "name": "Lumière dorée",
           "color": "#D5B87C"
         }
-      ]
+      ],
+      "category": "chambre",
+      "translations": {
+        "en": {
+          "title": "Bed with illuminated base",
+          "elements": "Double rounded headboard, bedside tables and under-bed lighting"
+        },
+        "es": {
+          "title": "Cama con base iluminada",
+          "elements": "Cabecero doble redondeado, mesitas y luz bajo la cama"
+        },
+        "ar": {
+          "title": "سرير بقاعدة مضاءة",
+          "elements": "لوح سرير مزدوج مستدير وطاولات جانبية وإضاءة سفلية"
+        }
+      }
     },
     {
       "src": "images/chambre-photo-07.webp",
@@ -152,7 +242,22 @@ const collectionGalleries = {
           "name": "Beige clair",
           "color": "#D8C9AF"
         }
-      ]
+      ],
+      "category": "chambre",
+      "translations": {
+        "en": {
+          "title": "Bed with soft contours",
+          "elements": "Wraparound headboard, rounded frame and matching cushions"
+        },
+        "es": {
+          "title": "Cama de líneas suaves",
+          "elements": "Cabecero envolvente, estructura redondeada y cojines a juego"
+        },
+        "ar": {
+          "title": "سرير بخطوط ناعمة",
+          "elements": "لوح سرير محيط وإطار مستدير ووسائد متناسقة"
+        }
+      }
     },
     {
       "src": "images/chambre-photo-08.webp",
@@ -175,7 +280,22 @@ const collectionGalleries = {
           "name": "Noir",
           "color": "#322E29"
         }
-      ]
+      ],
+      "category": "chambre",
+      "translations": {
+        "en": {
+          "title": "Brown bed and slim pendants",
+          "elements": "Upholstered bed, rounded panels and vertical pendant lights"
+        },
+        "es": {
+          "title": "Cama marrón y lámparas finas",
+          "elements": "Cama tapizada, paneles redondeados y lámparas verticales"
+        },
+        "ar": {
+          "title": "سرير بني ومصابيح رفيعة",
+          "elements": "سرير مبطّن وألواح مستديرة ومصابيح معلقة عمودية"
+        }
+      }
     },
     {
       "src": "images/chambre-photo-09.webp",
@@ -198,7 +318,22 @@ const collectionGalleries = {
           "name": "Brun",
           "color": "#80644B"
         }
-      ]
+      ],
+      "category": "chambre",
+      "translations": {
+        "en": {
+          "title": "White bed with horizontal headboard",
+          "elements": "Horizontal padded headboard, low frame and floating bedside tables"
+        },
+        "es": {
+          "title": "Cama blanca con cabecero horizontal",
+          "elements": "Cabecero horizontal acolchado, estructura baja y mesitas suspendidas"
+        },
+        "ar": {
+          "title": "سرير أبيض بلوح أفقي",
+          "elements": "لوح أفقي مبطّن وإطار منخفض وطاولات جانبية معلقة"
+        }
+      }
     }
   ],
   "repas": [
@@ -219,7 +354,22 @@ const collectionGalleries = {
           "name": "Beige clair",
           "color": "#D8C9AF"
         }
-      ]
+      ],
+      "category": "repas",
+      "translations": {
+        "en": {
+          "title": "Dark table and wraparound chairs",
+          "elements": "Rounded top, sculptural central base and wraparound chairs"
+        },
+        "es": {
+          "title": "Mesa oscura y sillas envolventes",
+          "elements": "Tablero redondeado, pie central escultórico y sillas envolventes"
+        },
+        "ar": {
+          "title": "طاولة داكنة وكراسي محيطة",
+          "elements": "سطح مستدير وقاعدة وسطية منحوتة وكراسي محيطة"
+        }
+      }
     },
     {
       "src": "images/repas-photo-02.webp",
@@ -238,7 +388,22 @@ const collectionGalleries = {
           "name": "Crème",
           "color": "#E9DDC8"
         }
-      ]
+      ],
+      "category": "repas",
+      "translations": {
+        "en": {
+          "title": "Oval table and rounded chairs",
+          "elements": "Oval table, broad central base and armchairs"
+        },
+        "es": {
+          "title": "Mesa ovalada y sillas redondeadas",
+          "elements": "Mesa ovalada, pie central ancho y sillas con brazos"
+        },
+        "ar": {
+          "title": "طاولة بيضاوية وكراسي مستديرة",
+          "elements": "طاولة بيضاوية وقاعدة وسطية عريضة وكراسي بمساند"
+        }
+      }
     },
     {
       "src": "images/repas-photo-03.webp",
@@ -261,7 +426,22 @@ const collectionGalleries = {
           "name": "Gris chaud",
           "color": "#A19789"
         }
-      ]
+      ],
+      "category": "repas",
+      "translations": {
+        "en": {
+          "title": "Oval table and organic mirror",
+          "elements": "Oval table, fluted base, sideboard and organic mirror"
+        },
+        "es": {
+          "title": "Mesa ovalada y espejo orgánico",
+          "elements": "Mesa ovalada, pie estriado, aparador y espejo orgánico"
+        },
+        "ar": {
+          "title": "طاولة بيضاوية ومرآة عضوية",
+          "elements": "طاولة بيضاوية وقاعدة مخددة وخزانة ومرآة عضوية"
+        }
+      }
     },
     {
       "src": "images/repas-photo-04.webp",
@@ -284,7 +464,22 @@ const collectionGalleries = {
           "name": "Brun",
           "color": "#80644B"
         }
-      ]
+      ],
+      "category": "repas",
+      "translations": {
+        "en": {
+          "title": "Light table and curved niches",
+          "elements": "Light oval table, rounded chairs, sideboard and niches"
+        },
+        "es": {
+          "title": "Mesa clara y nichos curvos",
+          "elements": "Mesa ovalada clara, sillas redondeadas, aparador y nichos"
+        },
+        "ar": {
+          "title": "طاولة فاتحة وتجاويف مقوّسة",
+          "elements": "طاولة بيضاوية فاتحة وكراسي مستديرة وخزانة وتجاويف"
+        }
+      }
     },
     {
       "src": "images/repas-photo-05.webp",
@@ -303,7 +498,22 @@ const collectionGalleries = {
           "name": "Beige",
           "color": "#CCB99B"
         }
-      ]
+      ],
+      "category": "repas",
+      "translations": {
+        "en": {
+          "title": "Rectangular table and curved backs",
+          "elements": "Rectangular tabletop, textured chairs and vertical supports"
+        },
+        "es": {
+          "title": "Mesa rectangular y respaldos curvos",
+          "elements": "Tablero rectangular, sillas texturizadas y soportes verticales"
+        },
+        "ar": {
+          "title": "طاولة مستطيلة وظهور كراسي منحنية",
+          "elements": "سطح مستطيل وكراسي بملمس بارز ودعامات عمودية"
+        }
+      }
     }
   ],
   "salon": [
@@ -324,7 +534,22 @@ const collectionGalleries = {
           "name": "Sable",
           "color": "#C7B18E"
         }
-      ]
+      ],
+      "category": "salon",
+      "translations": {
+        "en": {
+          "title": "Living room with rounded volumes",
+          "elements": "Rounded sofa, armchair, poufs and round table"
+        },
+        "es": {
+          "title": "Salón de volúmenes redondeados",
+          "elements": "Sofá redondeado, sillón, pufs y mesa redonda"
+        },
+        "ar": {
+          "title": "صالون بأحجام مستديرة",
+          "elements": "أريكة مستديرة وكرسي ومقاعد صغيرة وطاولة دائرية"
+        }
+      }
     },
     {
       "src": "images/salon-photo-02.webp",
@@ -347,7 +572,22 @@ const collectionGalleries = {
           "name": "Brun",
           "color": "#80644B"
         }
-      ]
+      ],
+      "category": "salon",
+      "translations": {
+        "en": {
+          "title": "Curved sofa and oval table",
+          "elements": "Curved sofa, cushions, throw and oval coffee table"
+        },
+        "es": {
+          "title": "Sofá curvo y mesa ovalada",
+          "elements": "Sofá curvo, cojines, manta y mesa de centro ovalada"
+        },
+        "ar": {
+          "title": "أريكة منحنية وطاولة بيضاوية",
+          "elements": "أريكة منحنية ووسائد وغطاء وطاولة وسط بيضاوية"
+        }
+      }
     },
     {
       "src": "images/salon-photo-03.webp",
@@ -370,7 +610,22 @@ const collectionGalleries = {
           "name": "Vert olive",
           "color": "#77734E"
         }
-      ]
+      ],
+      "category": "salon",
+      "translations": {
+        "en": {
+          "title": "Generous sofa by the fireplace",
+          "elements": "Straight sofa, rounded arms and contrasting cushions"
+        },
+        "es": {
+          "title": "Sofá amplio junto a la chimenea",
+          "elements": "Sofá recto, brazos redondeados y cojines de contraste"
+        },
+        "ar": {
+          "title": "أريكة واسعة قرب المدفأة",
+          "elements": "أريكة مستقيمة ومساند مستديرة ووسائد متباينة"
+        }
+      }
     },
     {
       "src": "images/salon-photo-04.webp",
@@ -393,7 +648,22 @@ const collectionGalleries = {
           "name": "Brun",
           "color": "#80644B"
         }
-      ]
+      ],
+      "category": "salon",
+      "translations": {
+        "en": {
+          "title": "Large gray corner sofa",
+          "elements": "Corner sofa, chaise longue and movable cushions"
+        },
+        "es": {
+          "title": "Gran sofá esquinero gris",
+          "elements": "Sofá esquinero, chaise longue y cojines móviles"
+        },
+        "ar": {
+          "title": "أريكة زاوية رمادية كبيرة",
+          "elements": "أريكة زاوية ومقعد ممتد ووسائد متحركة"
+        }
+      }
     },
     {
       "src": "images/salon-photo-05.webp",
@@ -412,7 +682,22 @@ const collectionGalleries = {
           "name": "Brun caramel",
           "color": "#A47B52"
         }
-      ]
+      ],
+      "category": "salon",
+      "translations": {
+        "en": {
+          "title": "Cream sofa with flowing curves",
+          "elements": "Rounded straight sofa, cushions and throw"
+        },
+        "es": {
+          "title": "Sofá crema de curvas continuas",
+          "elements": "Sofá recto redondeado, cojines y manta"
+        },
+        "ar": {
+          "title": "أريكة كريمية بمنحنيات متصلة",
+          "elements": "أريكة مستقيمة مستديرة ووسائد وغطاء"
+        }
+      }
     },
     {
       "src": "images/salon-photo-06.webp",
@@ -435,7 +720,22 @@ const collectionGalleries = {
           "name": "Brun foncé",
           "color": "#594537"
         }
-      ]
+      ],
+      "category": "salon",
+      "translations": {
+        "en": {
+          "title": "U-shaped sofa with clean lines",
+          "elements": "U-shaped seating, broad seats and round tables"
+        },
+        "es": {
+          "title": "Sofá en U de líneas rectas",
+          "elements": "Asientos en U, plazas amplias y mesas redondas"
+        },
+        "ar": {
+          "title": "أريكة على شكل U بخطوط مستقيمة",
+          "elements": "جلسة على شكل U ومقاعد عريضة وطاولات دائرية"
+        }
+      }
     },
     {
       "src": "images/salon-photo-07.webp",
@@ -458,7 +758,22 @@ const collectionGalleries = {
           "name": "Vert olive",
           "color": "#77734E"
         }
-      ]
+      ],
+      "category": "salon",
+      "translations": {
+        "en": {
+          "title": "Open living room and organic table",
+          "elements": "Curved sofa, armchair and organic coffee table"
+        },
+        "es": {
+          "title": "Salón abierto y mesa orgánica",
+          "elements": "Sofá curvo, sillón y mesa de centro orgánica"
+        },
+        "ar": {
+          "title": "صالون مفتوح وطاولة عضوية",
+          "elements": "أريكة منحنية وكرسي وطاولة وسط عضوية"
+        }
+      }
     },
     {
       "src": "images/salon-photo-08.webp",
@@ -481,7 +796,22 @@ const collectionGalleries = {
           "name": "Noir",
           "color": "#322E29"
         }
-      ]
+      ],
+      "category": "salon",
+      "translations": {
+        "en": {
+          "title": "Tufted living room and soft lighting",
+          "elements": "Tufted sofa, pouf and free-form coffee table"
+        },
+        "es": {
+          "title": "Salón capitonado y luz suave",
+          "elements": "Sofá capitonado, puf y mesa de centro de forma libre"
+        },
+        "ar": {
+          "title": "صالون مبطّن وإضاءة ناعمة",
+          "elements": "أريكة مبطنة ومقعد صغير وطاولة وسط حرة الشكل"
+        }
+      }
     },
     {
       "src": "images/salon-photo-09.webp",
@@ -504,7 +834,22 @@ const collectionGalleries = {
           "name": "Taupe",
           "color": "#998675"
         }
-      ]
+      ],
+      "category": "salon",
+      "translations": {
+        "en": {
+          "title": "Curved sofa facing a floating TV unit",
+          "elements": "Curved sofa, armchair and light coffee table"
+        },
+        "es": {
+          "title": "Sofá curvo frente a un mueble TV suspendido",
+          "elements": "Sofá curvo, sillón y mesa de centro clara"
+        },
+        "ar": {
+          "title": "أريكة منحنية أمام وحدة تلفاز معلقة",
+          "elements": "أريكة منحنية وكرسي وطاولة وسط فاتحة"
+        }
+      }
     },
     {
       "src": "images/salon-photo-10.webp",
@@ -527,7 +872,22 @@ const collectionGalleries = {
           "name": "Vert olive",
           "color": "#77734E"
         }
-      ]
+      ],
+      "category": "salon",
+      "translations": {
+        "en": {
+          "title": "Corner sofa and layered table",
+          "elements": "Corner sofa, rounded chaise and oval table"
+        },
+        "es": {
+          "title": "Sofá esquinero y mesa escalonada",
+          "elements": "Sofá esquinero, chaise curva y mesa ovalada"
+        },
+        "ar": {
+          "title": "أريكة زاوية وطاولة متدرجة",
+          "elements": "أريكة زاوية ومقعد ممتد منحني وطاولة بيضاوية"
+        }
+      }
     },
     {
       "src": "images/salon-photo-11.webp",
@@ -550,7 +910,22 @@ const collectionGalleries = {
           "name": "Brun doux",
           "color": "#A1886D"
         }
-      ]
+      ],
+      "category": "salon",
+      "translations": {
+        "en": {
+          "title": "Corner living room in sandy tones",
+          "elements": "Corner sofa, cushions and round tables"
+        },
+        "es": {
+          "title": "Salón esquinero en tonos arena",
+          "elements": "Sofá esquinero, cojines y mesas redondas"
+        },
+        "ar": {
+          "title": "صالون زاوية بألوان رملية",
+          "elements": "أريكة زاوية ووسائد وطاولات دائرية"
+        }
+      }
     },
     {
       "src": "images/salon-photo-12.webp",
@@ -569,7 +944,22 @@ const collectionGalleries = {
           "name": "Brun clair",
           "color": "#A88B6D"
         }
-      ]
+      ],
+      "category": "salon",
+      "translations": {
+        "en": {
+          "title": "Sofa with rounded tufted sections",
+          "elements": "Tufted corner sofa and chaise longue"
+        },
+        "es": {
+          "title": "Sofá de módulos capitonados redondeados",
+          "elements": "Sofá esquinero capitonado y chaise longue"
+        },
+        "ar": {
+          "title": "أريكة بأجزاء مبطنة مستديرة",
+          "elements": "أريكة زاوية مبطنة ومقعد ممتد"
+        }
+      }
     },
     {
       "src": "images/salon-photo-13.webp",
@@ -588,7 +978,22 @@ const collectionGalleries = {
           "name": "Brun",
           "color": "#80644B"
         }
-      ]
+      ],
+      "category": "salon",
+      "translations": {
+        "en": {
+          "title": "Large living room with tufted seating",
+          "elements": "Large tufted sofa, low extensions and cushions"
+        },
+        "es": {
+          "title": "Gran salón de asientos capitonados",
+          "elements": "Gran sofá capitonado, extensiones bajas y cojines"
+        },
+        "ar": {
+          "title": "صالون واسع بجلسة مبطنة",
+          "elements": "أريكة كبيرة مبطنة وامتدادات منخفضة ووسائد"
+        }
+      }
     },
     {
       "src": "images/salon-photo-14.webp",
@@ -611,7 +1016,22 @@ const collectionGalleries = {
           "name": "Rose poudré",
           "color": "#C9AB9E"
         }
-      ]
+      ],
+      "category": "salon",
+      "translations": {
+        "en": {
+          "title": "Tufted seating and transparent table",
+          "elements": "Corner sofa, armchair, poufs and transparent table"
+        },
+        "es": {
+          "title": "Asientos capitonados y mesa transparente",
+          "elements": "Sofá esquinero, sillón, pufs y mesa transparente"
+        },
+        "ar": {
+          "title": "جلسة مبطنة وطاولة شفافة",
+          "elements": "أريكة زاوية وكرسي ومقاعد صغيرة وطاولة شفافة"
+        }
+      }
     },
     {
       "src": "images/salon-photo-15.webp",
@@ -630,7 +1050,22 @@ const collectionGalleries = {
           "name": "Brun chaud",
           "color": "#92714F"
         }
-      ]
+      ],
+      "category": "salon",
+      "translations": {
+        "en": {
+          "title": "Corner sofa and nesting tables",
+          "elements": "Corner sofa, cylindrical cushions and nesting tables"
+        },
+        "es": {
+          "title": "Sofá esquinero y mesas nido",
+          "elements": "Sofá esquinero, cojines cilíndricos y mesas nido"
+        },
+        "ar": {
+          "title": "أريكة زاوية وطاولات متداخلة",
+          "elements": "أريكة زاوية ووسائد أسطوانية وطاولات متداخلة"
+        }
+      }
     }
   ],
   "rangement": [
@@ -651,7 +1086,22 @@ const collectionGalleries = {
           "name": "Beige",
           "color": "#CCB99B"
         }
-      ]
+      ],
+      "category": "rangement",
+      "translations": {
+        "en": {
+          "title": "Entrance with fitted storage",
+          "elements": "Fitted cupboards, illuminated niche, seat and low cabinet"
+        },
+        "es": {
+          "title": "Entrada con almacenamiento integrado",
+          "elements": "Armarios integrados, nicho iluminado, asiento y mueble bajo"
+        },
+        "ar": {
+          "title": "مدخل بتخزين مدمج",
+          "elements": "خزائن مدمجة وتجويف مضاء ومقعد وخزانة منخفضة"
+        }
+      }
     },
     {
       "src": "images/sur-mesure-photo-02.webp",
@@ -670,7 +1120,22 @@ const collectionGalleries = {
           "name": "Crème",
           "color": "#E9DDC8"
         }
-      ]
+      ],
+      "category": "rangement",
+      "translations": {
+        "en": {
+          "title": "Dressing room and large mirror",
+          "elements": "Tall fronts, full-height mirror and two seats"
+        },
+        "es": {
+          "title": "Vestidor con espejo grande",
+          "elements": "Frentes altos, espejo de cuerpo entero y dos asientos"
+        },
+        "ar": {
+          "title": "غرفة ملابس ومرآة كبيرة",
+          "elements": "واجهات عالية ومرآة بطول الجدار ومقعدان"
+        }
+      }
     },
     {
       "src": "images/sur-mesure-photo-03.webp",
@@ -693,7 +1158,22 @@ const collectionGalleries = {
           "name": "Beige",
           "color": "#CCB99B"
         }
-      ]
+      ],
+      "category": "rangement",
+      "translations": {
+        "en": {
+          "title": "Hallway with full-height mirror",
+          "elements": "Cupboards, floating console and large mirror"
+        },
+        "es": {
+          "title": "Pasillo con espejo de cuerpo entero",
+          "elements": "Armarios, consola suspendida y espejo grande"
+        },
+        "ar": {
+          "title": "ممر بمرآة كاملة الارتفاع",
+          "elements": "خزائن وكونسول معلق ومرآة كبيرة"
+        }
+      }
     },
     {
       "src": "images/sur-mesure-photo-04.webp",
@@ -716,7 +1196,22 @@ const collectionGalleries = {
           "name": "Gris chaud",
           "color": "#A19789"
         }
-      ]
+      ],
+      "category": "rangement",
+      "translations": {
+        "en": {
+          "title": "Floating desk and storage",
+          "elements": "Floating desk, low unit and storage at the back"
+        },
+        "es": {
+          "title": "Escritorio suspendido y almacenamiento",
+          "elements": "Escritorio suspendido, mueble bajo y almacenamiento al fondo"
+        },
+        "ar": {
+          "title": "مكتب معلق ووحدات تخزين",
+          "elements": "مكتب معلق وخزانة منخفضة وتخزين في الخلف"
+        }
+      }
     },
     {
       "src": "images/sur-mesure-photo-05.webp",
@@ -735,7 +1230,22 @@ const collectionGalleries = {
           "name": "Gris chaud",
           "color": "#A19789"
         }
-      ]
+      ],
+      "category": "rangement",
+      "translations": {
+        "en": {
+          "title": "TV wall and illuminated niches",
+          "elements": "Open column, vertical slats, low cabinet and lighting"
+        },
+        "es": {
+          "title": "Pared TV con nichos iluminados",
+          "elements": "Columna abierta, listones verticales, mueble bajo e iluminación"
+        },
+        "ar": {
+          "title": "جدار تلفاز وتجاويف مضاءة",
+          "elements": "عمود مفتوح وشرائح عمودية وخزانة منخفضة وإضاءة"
+        }
+      }
     },
     {
       "src": "images/sur-mesure-photo-06.webp",
@@ -754,7 +1264,22 @@ const collectionGalleries = {
           "name": "Beige clair",
           "color": "#D8C9AF"
         }
-      ]
+      ],
+      "category": "rangement",
+      "translations": {
+        "en": {
+          "title": "Backlit TV panel",
+          "elements": "Wall panel, floating cabinet and indirect lighting"
+        },
+        "es": {
+          "title": "Panel TV retroiluminado",
+          "elements": "Panel mural, mueble suspendido e iluminación indirecta"
+        },
+        "ar": {
+          "title": "لوح تلفاز بإضاءة خلفية",
+          "elements": "لوح جداري وخزانة معلقة وإضاءة غير مباشرة"
+        }
+      }
     },
     {
       "src": "images/sur-mesure-photo-07.webp",
@@ -773,7 +1298,22 @@ const collectionGalleries = {
           "name": "Brun",
           "color": "#80644B"
         }
-      ]
+      ],
+      "category": "rangement",
+      "translations": {
+        "en": {
+          "title": "White and brown TV unit",
+          "elements": "Floating cabinet, open column and slatted panel"
+        },
+        "es": {
+          "title": "Mueble TV blanco y marrón",
+          "elements": "Mueble suspendido, columna abierta y panel de listones"
+        },
+        "ar": {
+          "title": "وحدة تلفاز بيضاء وبنية",
+          "elements": "خزانة معلقة وعمود مفتوح ولوح بشرائح"
+        }
+      }
     },
     {
       "src": "images/miroirs-photo-01.webp",
@@ -792,7 +1332,22 @@ const collectionGalleries = {
           "name": "Beige",
           "color": "#CCB99B"
         }
-      ]
+      ],
+      "category": "rangement",
+      "translations": {
+        "en": {
+          "title": "Organic mirror composition",
+          "elements": "Five organic mirrors and floating console"
+        },
+        "es": {
+          "title": "Composición de espejos orgánicos",
+          "elements": "Cinco espejos orgánicos y consola suspendida"
+        },
+        "ar": {
+          "title": "تكوين من مرايا عضوية",
+          "elements": "خمس مرايا عضوية وكونسول معلق"
+        }
+      }
     },
     {
       "src": "images/miroirs-photo-02.webp",
@@ -811,7 +1366,22 @@ const collectionGalleries = {
           "name": "Beige",
           "color": "#CCB99B"
         }
-      ]
+      ],
+      "category": "rangement",
+      "translations": {
+        "en": {
+          "title": "Illuminated oval entrance mirror",
+          "elements": "Illuminated mirror, drawers, low shelf and vertical panel"
+        },
+        "es": {
+          "title": "Espejo ovalado iluminado de entrada",
+          "elements": "Espejo iluminado, cajones, balda baja y panel vertical"
+        },
+        "ar": {
+          "title": "مرآة مدخل بيضاوية مضاءة",
+          "elements": "مرآة مضاءة وأدراج ورف منخفض ولوح عمودي"
+        }
+      }
     }
   ]
 };
