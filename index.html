@@ -8,14 +8,15 @@
   <title>Confortinterior — Mobilier & aménagement intérieur</title>
   <link rel="icon" href="images/logo.png" type="image/png">
   <link rel="stylesheet" href="style.css">
+  <script src="gallery-data.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
-  <header class="site-header" id="accueil">
+  <header class="site-header">
     <div class="header-inner page-wrap">
       <a class="brand" href="#accueil" aria-label="Confortinterior, accueil">
-        <img src="images/logo.png" width="223" height="235" alt="">
+        <img src="images/logo.png" width="240" height="213" alt="">
         <span class="brand-type">Confortinterior<span>Mobilier & aménagement</span></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">
@@ -34,7 +35,7 @@
   </header>
 
   <main id="contenu">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
       <img class="hero-image" src="images/hero.webp" width="1774" height="887" fetchpriority="high" alt="Salon baigné de lumière, avec canapé en lin, table basse en travertin et grandes baies vitrées">
       <div class="hero-content page-wrap">
         <div class="hero-copy">
@@ -87,7 +88,7 @@
         <article class="collection" data-category="rangement">
           <button class="collection-card" type="button" data-detail="rangement">
             <span class="collection-photo"><img src="images/rangement.webp" width="512" height="512" loading="lazy" alt=""></span>
-            <span class="collection-caption"><span><span class="collection-name">Sur mesure</span><span class="collection-desc">Rangements intégrés et bibliothèques</span></span><span class="circle-plus" aria-hidden="true"></span></span>
+            <span class="collection-caption"><span><span class="collection-name">Sur mesure</span><span class="collection-desc">Rangements, meubles TV et miroirs</span></span><span class="circle-plus" aria-hidden="true"></span></span>
           </button>
         </article>
       </div>
@@ -136,7 +137,7 @@
           <label for="room">Espace à aménager</label>
           <select id="room" name="room" required>
             <option value="">Choisir un espace</option>
-            <option>Salon</option><option>Chambre</option><option>Salle à manger</option><option>Rangement sur mesure</option><option>Plusieurs pièces / autre</option>
+            <option>Salon</option><option>Chambre</option><option>Salle à manger</option><option>Rangement sur mesure</option><option>Miroirs et décoration</option><option>Plusieurs pièces / autre</option>
           </select>
           <label for="project-description">Votre idée</label>
           <textarea id="project-description" name="description" rows="3" required maxlength="2000" placeholder="Dimensions, meubles à garder, style recherché…"></textarea>
@@ -150,7 +151,7 @@
     <div class="footer-inner page-wrap">
       <div class="footer-brand">
         <a class="brand" href="#accueil" aria-label="Confortinterior, retour à l’accueil">
-          <img src="images/logo.png" width="223" height="235" loading="lazy" alt="">
+          <img src="images/logo.png" width="240" height="213" loading="lazy" alt="">
           <span class="brand-type">Confortinterior<span>Mobilier & aménagement</span></span>
         </a>
         <address class="footer-address">
@@ -173,42 +174,41 @@
 
       <section class="footer-contact" id="contact" aria-labelledby="contact-title">
         <h2 class="footer-title" id="contact-title">Réseaux et contact</h2>
-        <ul class="footer-qr-list">
+        <ul class="footer-social-list">
           <li>
-            <a class="footer-qr-link" href="https://www.instagram.com/confort.interior/" rel="noreferrer" aria-label="Instagram, @confort.interior">
-              <img src="images/qr-instagram.png" width="84" height="84" loading="lazy" alt="">
-              Instagram
+            <a class="footer-social-link" href="https://www.instagram.com/confort.interior/" rel="noreferrer" aria-label="Instagram, @confort.interior">
+              <img src="images/social-instagram.png" width="32" height="32" loading="lazy" alt="">
             </a>
           </li>
           <li>
-            <a class="footer-qr-link" href="https://www.tiktok.com/search/user?q=confort%20interior" rel="noreferrer" aria-label="Rechercher Confort Interior sur TikTok">
-              <img src="images/qr-tiktok.png" width="84" height="84" loading="lazy" alt="">
-              TikTok
+            <a class="footer-social-link" href="https://www.tiktok.com/search/user?q=confort%20interior" rel="noreferrer" aria-label="Rechercher Confort Interior sur TikTok">
+              <img src="images/social-tiktok.png" width="32" height="32" loading="lazy" alt="">
             </a>
           </li>
           <li>
-            <a class="footer-qr-link" id="contact-whatsapp" href="https://wa.me/34631284314" rel="noreferrer" aria-label="Ouvrir WhatsApp au +34 631 28 43 14">
-              <img src="images/qr-whatsapp.png" width="84" height="84" loading="lazy" alt="">
-              WhatsApp
-            </a>
-          </li>
-          <li>
-            <a class="footer-qr-link" href="mailto:confortinteriorbarcelona@gmail.com" aria-label="Écrire à confortinteriorbarcelona@gmail.com">
-              <img src="images/qr-email.png" width="84" height="84" loading="lazy" alt="">
-              E-mail
+            <a class="footer-social-link" id="contact-whatsapp" href="https://wa.me/34631284314" rel="noreferrer" aria-label="Ouvrir WhatsApp au +34 631 28 43 14">
+              <img src="images/social-whatsapp.png" width="32" height="32" loading="lazy" alt="">
             </a>
           </li>
         </ul>
       </section>
 
-      <p class="footer-credit">Photographies d’illustration</p>
+      <p class="footer-credit">© 2026 Confortinterior</p>
     </div>
   </footer>
 
   <dialog id="detail-dialog" aria-labelledby="detail-title">
     <div class="dialog-layout">
       <form method="dialog"><button class="dialog-close" type="submit" aria-label="Fermer">×</button></form>
-      <img id="detail-image" class="dialog-image" width="512" height="512" alt="" hidden>
+      <div class="dialog-media">
+        <img id="detail-image" class="dialog-image" width="512" height="512" alt="" hidden>
+        <div id="gallery-controls" class="gallery-controls" hidden>
+          <button type="button" id="gallery-previous" aria-label="Photo précédente">Précédente</button>
+          <p id="gallery-status" role="status" aria-live="polite"></p>
+          <button type="button" id="gallery-next" aria-label="Photo suivante">Suivante</button>
+        </div>
+        <div id="gallery-thumbnails" class="gallery-thumbnails" aria-label="Choisir une photo" hidden></div>
+      </div>
       <div class="dialog-copy">
         <p class="eyebrow" id="detail-category"></p>
         <h2 id="detail-title"></h2>

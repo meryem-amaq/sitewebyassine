@@ -29,7 +29,7 @@ const details = {
     title: 'Sur mesure', category: 'Collection', image: 'rangement', room: 'Rangement sur mesure',
     alt: 'Bibliothèque intégrée en noyer avec niches ouvertes et placards fermés',
     paragraphs: [
-      'Une bibliothèque peut combiner des niches ouvertes pour les livres et objets avec des placards fermés pour les affaires du quotidien.',
+      'Rangements intégrés, dressings, meubles TV et miroirs : découvrez des idées pour composer un aménagement adapté à votre espace.',
       'Relevez la largeur, la hauteur et la profondeur disponibles. Indiquez aussi sur le croquis les prises, plinthes et obstacles à conserver.'
     ]
   },
@@ -78,14 +78,54 @@ window.matchMedia('(max-width: 900px)').addEventListener('change', () => setMenu
 const filters = document.querySelectorAll('[data-filter]');
 const collections = document.querySelectorAll('.collection');
 const filterStatus = document.querySelector('#filter-status');
+const collectionGrid = document.querySelector('#collection-grid');
+const uploadedCards = [];
+for (const [category, photos] of Object.entries(collectionGalleries)) {
+  photos.forEach((photo, index) => {
+    const article = document.createElement('article');
+    article.className = 'collection uploaded-photo';
+    article.dataset.category = category;
+    article.hidden = true;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'collection-card';
+    button.dataset.detail = category;
+    button.dataset.photo = index;
+    button.setAttribute('aria-label', `Agrandir : ${photo.alt}`);
+    const frame = document.createElement('span');
+    frame.className = 'collection-photo';
+    const image = document.createElement('img');
+    image.src = photo.src;
+    image.alt = photo.alt;
+    image.loading = 'lazy';
+    frame.append(image);
+    const caption = document.createElement('span');
+    caption.className = 'collection-caption';
+    const title = document.createElement('span');
+    title.className = 'collection-desc';
+    title.textContent = photo.alt;
+    const plus = document.createElement('span');
+    plus.className = 'circle-plus';
+    plus.setAttribute('aria-hidden', 'true');
+    caption.append(title, plus);
+    button.append(frame, caption);
+    article.append(button);
+    collectionGrid.append(article);
+    uploadedCards.push(article);
+  });
+}
 for (const filter of filters) {
   filter.addEventListener('click', () => {
     for (const control of filters) control.setAttribute('aria-pressed', String(control === filter));
     let visibleCount = 0;
     for (const collection of collections) {
-      const visible = filter.dataset.filter === 'all' || collection.dataset.category === filter.dataset.filter;
+      const visible = filter.dataset.filter === 'all' || (!collectionGalleries[filter.dataset.filter] && collection.dataset.category === filter.dataset.filter);
       collection.hidden = !visible;
       visibleCount += Number(visible);
+    }
+    for (const card of uploadedCards) {
+      card.hidden = card.dataset.category !== filter.dataset.filter;
+      visibleCount += Number(!card.hidden);
     }
     filterStatus.textContent = visibleCount === 1 ? '1 collection affichée' : `${visibleCount} collections affichées`;
   });
@@ -99,6 +139,41 @@ const detailImage = document.querySelector('#detail-image');
 const detailProject = document.querySelector('#detail-project');
 const room = document.querySelector('#room');
 const projectDescription = document.querySelector('#project-description');
+const galleryControls = document.querySelector('#gallery-controls');
+const galleryThumbnails = document.querySelector('#gallery-thumbnails');
+const galleryStatus = document.querySelector('#gallery-status');
+let activeGallery = [];
+let activePhoto = 0;
+function showGalleryPhoto(index) {
+  activePhoto = (index + activeGallery.length) % activeGallery.length;
+  const photo = activeGallery[activePhoto];
+  detailImage.src = photo.src;
+  detailImage.alt = photo.alt;
+  galleryStatus.textContent = `${activePhoto + 1} / ${activeGallery.length}`;
+  for (const [i, button] of [...galleryThumbnails.children].entries()) {
+    button.setAttribute('aria-pressed', String(i === activePhoto));
+  }
+}
+function openGallery(key) {
+  activeGallery = collectionGalleries[key] ?? [];
+  galleryControls.hidden = galleryThumbnails.hidden = !activeGallery.length;
+  detailDialog.classList.toggle('has-gallery', !!activeGallery.length);
+  galleryThumbnails.replaceChildren(...activeGallery.map((photo, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', `Voir la photo ${index + 1} : ${photo.alt}`);
+    const image = document.createElement('img');
+    image.src = photo.src;
+    image.alt = '';
+    image.loading = 'lazy';
+    button.append(image);
+    button.addEventListener('click', () => showGalleryPhoto(index));
+    return button;
+  }));
+  if (activeGallery.length) showGalleryPhoto(0);
+}
+document.querySelector('#gallery-previous').addEventListener('click', () => showGalleryPhoto(activePhoto - 1));
+document.querySelector('#gallery-next').addEventListener('click', () => showGalleryPhoto(activePhoto + 1));
 for (const trigger of document.querySelectorAll('[data-detail]')) {
   trigger.addEventListener('click', () => {
     const detail = details[trigger.dataset.detail];
@@ -114,6 +189,8 @@ for (const trigger of document.querySelectorAll('[data-detail]')) {
     }));
     detailProject.hidden = !detail.room;
     detailProject.dataset.room = detail.room ?? '';
+    openGallery(trigger.dataset.detail);
+    if (trigger.dataset.photo !== undefined) showGalleryPhoto(Number(trigger.dataset.photo));
     detailDialog.showModal();
   });
 }
