@@ -34,7 +34,16 @@
       </nav>
       <div class="header-tools">
         <label class="sr-only" for="language-select">Langue</label>
-        <select id="language-select" aria-label="Langue">
+        <div class="language-picker">
+          <button type="button" id="language-toggle" aria-label="Langue" aria-expanded="false" aria-controls="language-options"><span id="language-current">FR</span><span class="language-chevron" aria-hidden="true"></span></button>
+          <div id="language-options" class="language-options" role="group" aria-label="Langue" hidden>
+            <button type="button" data-language="fr" lang="fr" aria-pressed="true">Français <span>FR</span></button>
+            <button type="button" data-language="en" lang="en" aria-pressed="false">English <span>EN</span></button>
+            <button type="button" data-language="ar" lang="ar" aria-pressed="false">العربية <span>AR</span></button>
+            <button type="button" data-language="es" lang="es" aria-pressed="false">Español <span>ES</span></button>
+          </div>
+        </div>
+        <select id="language-select" aria-label="Langue" hidden>
           <option value="fr" lang="fr">FR</option><option value="en" lang="en">EN</option><option value="ar" lang="ar">عربي</option><option value="es" lang="es">ES</option>
         </select>
         <a class="button button-outline header-contact" href="#projet">Parlons de votre projet</a>
@@ -149,7 +158,11 @@
           </select>
           <label for="project-description">Votre idée</label>
           <textarea id="project-description" name="description" rows="3" required maxlength="2000" placeholder="Dimensions, meubles à garder, style recherché…"></textarea>
-          <button class="button button-light" type="submit">Préparer la demande</button>
+          <div class="project-form-actions">
+            <button class="button button-light" type="submit">Continuer sur WhatsApp</button>
+            <button class="button button-outline" id="review-request" type="button">Voir le récapitulatif</button>
+          </div>
+          <p class="form-help">Le message sera préparé dans WhatsApp. Vérifiez-le puis appuyez sur Envoyer.</p>
         </form>
       </div>
     </section>
@@ -185,17 +198,17 @@
         <ul class="footer-social-list">
           <li>
             <a class="footer-social-link" href="https://www.instagram.com/confort.interior/" rel="noreferrer" aria-label="Instagram, @confort.interior">
-              <img src="images/social-instagram.png" width="32" height="32" loading="lazy" alt="">
+              <img src="images/social-instagram.svg" width="32" height="32" loading="lazy" alt="">
             </a>
           </li>
           <li>
             <a class="footer-social-link" href="https://www.tiktok.com/search/user?q=confort%20interior" rel="noreferrer" aria-label="Rechercher Confort Interior sur TikTok">
-              <img src="images/social-tiktok.png" width="32" height="32" loading="lazy" alt="">
+              <img src="images/social-tiktok.svg" width="32" height="32" loading="lazy" alt="">
             </a>
           </li>
           <li>
             <a class="footer-social-link" id="contact-whatsapp" href="https://wa.me/34631284314" rel="noreferrer" aria-label="Ouvrir WhatsApp au +34 631 28 43 14">
-              <img src="images/social-whatsapp.png" width="32" height="32" loading="lazy" alt="">
+              <img src="images/social-whatsapp.svg" width="32" height="32" loading="lazy" alt="">
             </a>
           </li>
         </ul>
@@ -232,7 +245,7 @@
         <label for="project-summary">Récapitulatif à partager</label>
         <textarea id="project-summary" rows="6" readonly></textarea>
         <div class="summary-actions">
-          <a class="button button-dark" id="share-whatsapp" rel="noreferrer">WhatsApp</a>
+          <a class="button button-dark" id="share-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a class="button button-outline" id="share-email">E-mail</a>
           <button class="button button-outline" id="copy-summary" type="button">Copier</button>
           <button class="button button-outline" id="download-summary" type="button">Télécharger</button>

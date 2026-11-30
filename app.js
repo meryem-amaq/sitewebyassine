@@ -263,13 +263,13 @@ const shareEmail = document.querySelector('#share-email');
 const whatsappUrl = document.querySelector('#contact-whatsapp').href;
 const emailUrl = document.querySelector('#contact-email').href;
 projectDescription.addEventListener('input', () => projectDescription.setCustomValidity(''));
-projectForm.addEventListener('submit', (event) => {
-  event.preventDefault();
+function prepareProjectRequest() {
+  if (!projectForm.reportValidity()) return false;
   const description = projectDescription.value.trim();
   if (!description) {
     projectDescription.setCustomValidity(t('Décrivez brièvement votre projet.'));
     projectDescription.reportValidity();
-    return;
+    return false;
   }
   const subject = t('Demande d’aménagement — Confortinterior');
   const body = `${t('Espace')} : ${room.options[room.selectedIndex].text}\n\n${description}`;
@@ -277,7 +277,14 @@ projectForm.addEventListener('submit', (event) => {
   shareWhatsApp.href = `${whatsappUrl}?text=${encodeURIComponent(projectSummary.value)}`;
   shareEmail.href = `${emailUrl}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   summaryStatus.textContent = '';
-  summaryDialog.showModal();
+  return true;
+}
+projectForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (prepareProjectRequest()) shareWhatsApp.click();
+});
+document.querySelector('#review-request').addEventListener('click', () => {
+  if (prepareProjectRequest()) summaryDialog.showModal();
 });
 document.querySelector('#copy-summary').addEventListener('click', async () => {
   try {
@@ -322,3 +329,32 @@ document.querySelector('#language-select').addEventListener('change',event=>{
   if (detailDialog.open && activeGallery.length) showGalleryPhoto(activePhoto);
 });
 refreshModelCards();
+
+const languageToggle = document.querySelector('#language-toggle');
+const languageOptions = document.querySelector('#language-options');
+function setLanguagePicker(open) {
+  languageOptions.hidden = !open;
+  languageToggle.setAttribute('aria-expanded',String(open));
+}
+languageToggle.addEventListener('click',()=>setLanguagePicker(languageOptions.hidden));
+for (const button of languageOptions.querySelectorAll('[data-language]')) {
+  button.addEventListener('click',()=>{
+    const select = document.querySelector('#language-select');
+    select.value = button.dataset.language;
+    select.dispatchEvent(new Event('change',{bubbles:true}));
+    setLanguagePicker(false); languageToggle.focus();
+  });
+}
+document.addEventListener('click',event=>{
+  if (!event.target.closest('.language-picker')) setLanguagePicker(false);
+});
+document.querySelector('.language-picker').addEventListener('keydown',event=>{
+  const buttons=[...languageOptions.querySelectorAll('button')];
+  if(event.key==='Escape'){setLanguagePicker(false);languageToggle.focus();}
+  if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){
+    event.preventDefault(); setLanguagePicker(true);
+    const current=buttons.indexOf(document.activeElement);
+    const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:event.key==='ArrowDown'?(current+1)%buttons.length:(current-1+buttons.length)%buttons.length;
+    buttons[next].focus();
+  }
+});
