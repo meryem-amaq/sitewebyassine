@@ -350,3 +350,10 @@ select:focus,textarea:focus { border-color:#B28C5F; outline:2px solid #DDC5A145;
 .storage-layout img { width: 100%; height: auto; }
 .storage-layout .button { margin-top: 24px; }
 @media (max-width: 690px) { .storage-layout { grid-template-columns: 1fr; } }
+
+.cookie-preferences { display: block; margin: 16px auto; padding: 8px 12px; min-height: 44px; border: 0; background: transparent; color: var(--ink); text-decoration: underline; }
+.cookie-panel { position: fixed; inset: auto 16px 16px; z-index: 5; width: min(100% - 32px, 530px); margin-inline: auto; padding: 18px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); box-shadow: 0 8px 24px #23170f30; }
+.cookie-panel h2 { font-size: 1.4rem; margin: 0 0 8px; }
+.cookie-panel p { line-height: 1.5; }
+.cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.cookie-actions .button { flex: 1 1 160px; }

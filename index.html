@@ -1,12 +1,6 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T7V3S4RK"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
   <meta charset="utf-8">
   <meta name="google-site-verification" content="rsMTXtAW2GzhnZGiXpZcL139xpwg2wWAfkaieVonkJI" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,6 +13,7 @@
   <script src="i18n.js" defer></script>
   <script src="board.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="/privacy.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -165,6 +160,7 @@
           </select>
           <label for="project-description">Votre idée</label>
           <textarea id="project-description" name="description" rows="3" required maxlength="2000" placeholder="Dimensions, meubles à garder, style recherché…"></textarea>
+          <p class="form-help" data-contact-privacy></p>
           <div class="project-form-actions">
             <button class="button button-light" type="submit">Continuer sur WhatsApp</button>
             <button class="button button-outline" id="review-request" type="button">Voir le récapitulatif</button>
