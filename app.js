@@ -322,39 +322,8 @@ function refreshModelCards() {
     button.querySelector('img').alt = photo.title;
   }
 }
-document.querySelector('#language-select').addEventListener('change',event=>{
-  currentLanguage = event.target.value;
-  try { localStorage.setItem('confortinterior-language',currentLanguage); } catch {}
-  translateStaticPage(); refreshModelCards(); setMenu(false);
+document.querySelector('#language-select').addEventListener('change',()=>{
+  refreshModelCards(); setMenu(false);
   if (detailDialog.open && activeGallery.length) showGalleryPhoto(activePhoto);
 });
 refreshModelCards();
-
-const languageToggle = document.querySelector('#language-toggle');
-const languageOptions = document.querySelector('#language-options');
-function setLanguagePicker(open) {
-  languageOptions.hidden = !open;
-  languageToggle.setAttribute('aria-expanded',String(open));
-}
-languageToggle.addEventListener('click',()=>setLanguagePicker(languageOptions.hidden));
-for (const button of languageOptions.querySelectorAll('[data-language]')) {
-  button.addEventListener('click',()=>{
-    const select = document.querySelector('#language-select');
-    select.value = button.dataset.language;
-    select.dispatchEvent(new Event('change',{bubbles:true}));
-    setLanguagePicker(false); languageToggle.focus();
-  });
-}
-document.addEventListener('click',event=>{
-  if (!event.target.closest('.language-picker')) setLanguagePicker(false);
-});
-document.querySelector('.language-picker').addEventListener('keydown',event=>{
-  const buttons=[...languageOptions.querySelectorAll('button')];
-  if(event.key==='Escape'){setLanguagePicker(false);languageToggle.focus();}
-  if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){
-    event.preventDefault(); setLanguagePicker(true);
-    const current=buttons.indexOf(document.activeElement);
-    const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:event.key==='ArrowDown'?(current+1)%buttons.length:(current-1+buttons.length)%buttons.length;
-    buttons[next].focus();
-  }
-});
