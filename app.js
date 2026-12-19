@@ -208,7 +208,7 @@ function showGalleryPhoto(index) {
   }
   sketch.hidden = true;
   detailBody.replaceChildren(board);
-  detailProject.textContent = t('Demander un devis pour ce modèle');
+  detailProject.textContent = t('Contactez-nous');
   detailProject.dataset.model = `${photo.reference} — ${photo.title}`;
 
 }
