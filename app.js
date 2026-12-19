@@ -137,10 +137,6 @@ const detailCategory = document.querySelector('#detail-category');
 const detailBody = document.querySelector('#detail-body');
 const detailImage = document.querySelector('#detail-image');
 const detailProject = document.querySelector('#detail-project');
-const finishPanel = document.createElement('section');
-finishPanel.className = 'furniture-finishes';
-finishPanel.hidden = true;
-detailProject.after(finishPanel);
 const room = document.querySelector('#room');
 const projectDescription = document.querySelector('#project-description');
 let activeGallery = [];
@@ -212,7 +208,6 @@ function showGalleryPhoto(index) {
   }
   sketch.hidden = true;
   detailBody.replaceChildren(board);
-  furnitureConfigurator.show(photo, finishPanel);
   detailProject.textContent = t('Contactez-nous');
   detailProject.dataset.model = `${photo.reference} — ${photo.title}`;
 
@@ -237,7 +232,6 @@ for (const trigger of document.querySelectorAll('[data-detail]')) {
       return paragraph;
     }));
     detailProject.textContent = t('Préparer un projet');
-    furnitureConfigurator.show(null, finishPanel);
     detailProject.dataset.model = '';
     detailProject.hidden = !detail.room;
     detailProject.dataset.room = detail.room ?? '';

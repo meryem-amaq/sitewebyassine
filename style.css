@@ -357,15 +357,3 @@ select:focus,textarea:focus { border-color:#B28C5F; outline:2px solid #DDC5A145;
 .cookie-panel p { line-height: 1.5; }
 .cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .cookie-actions .button { flex: 1 1 160px; }
-
-.furniture-finishes { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line, #cdbba7); }
-.furniture-finishes h3 { margin: 0 0 14px; font: 400 clamp(1.35rem, 4vw, 1.75rem)/1.15 Georgia, serif; }
-.furniture-finishes canvas { display: block; width: 100%; max-height: 460px; object-fit: contain; background: var(--paper, #f7f1e8); }
-.furniture-finishes [hidden] { display: none; }
-.finish-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 10px; margin-top: 14px; }
-.finish-controls label { display: grid; gap: 5px; font-size: .9rem; font-weight: 650; }
-.finish-controls select { box-sizing: border-box; width: 100%; min-height: 44px; padding: 6px 8px; border: 1px solid #a48c73; border-radius: 5px; color: #302219; background: #fbf6ee; font: inherit; }
-.finish-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.finish-actions .button { min-height: 44px; }
-.finish-actions button:disabled { opacity: .5; cursor: default; }
-.furniture-finishes [role="status"] { margin: 12px 0 0; font-size: .875rem; }
