@@ -69,7 +69,12 @@
     reject.textContent = no;
     accept.textContent = yes;
     preference.textContent = preferences;
-    if (contact) contact.textContent = notice;
+    if (contact) {
+      const email = document.createElement('a');
+      email.href = document.querySelector('#contact-email').href;
+      email.textContent = t('E-mail');
+      contact.replaceChildren(notice, ' ', email);
+    }
   }
 
   function show(open) {
@@ -80,7 +85,7 @@
   function choose(allowed) {
     remember(allowed);
     show(false);
-    preference.focus();
+    preference.focus({ preventScroll: true });
     if (allowed) {
       loadAnalytics();
     } else {
@@ -99,7 +104,7 @@
   panel.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       show(false);
-      preference.focus();
+      preference.focus({ preventScroll: true });
     }
   });
   document.querySelector('#language-select').addEventListener('change', renderLanguage);
